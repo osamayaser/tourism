@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="دليلك السياحي الشامل لجمهورية مصر العربية - استكشف تاريخ مصر الفرعوني، الأماكن السياحية، الفنادق، المطاعم، واستخدم المترجم الهيروغليفي">
+    <meta name="keywords" content="مصر، سياحة، فرعوني، أهرامات، متاحف، فنادق، مطاعم، خريطة، GPS، هيروغليفي">
+    <title>مصر - المرشد السياحي الشامل | Ancient Egypt Tour Guide</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://sites.super.myninja.ai/_assets/ninja-daytona-script.js"></script>
+</head>
+<body>
+    <!-- شريط التنقل -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <div class="logo">
+                <span class="logo-icon">𓂀</span>
+                <span class="logo-text">مرشد مصر السياحي</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#home">الرئيسية</a></li>
+                <li><a href="#translator">المترجم الهيروغليفي</a></li>
+                <li><a href="#history">التاريخ الفرعوني</a></li>
+                <li><a href="#map">الخريطة</a></li>
+                <li><a href="#places">الأماكن السياحية</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- القسم الرئيسي مع الفيديو -->
+    <section id="home" class="hero-section">
+        <video class="video-background" autoplay muted loop playsinline>
+            <source src="https://videos.pexels.com/video-files/2690413/2690413-uhd_2560_1440_25fps.mp4" type="video/mp4">
+        </video>
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1 class="hero-title">أهلاً بك في أرض الأجداد</h1>
+            <h2 class="hero-subtitle">اكتشف سحر مصر العظيمة</h2>
+            <p class="hero-description">
+                رحلة عبر الزمن في أقدم حضارة في العالم. من أهرامات الجيزة العظيمة إلى معابد الأقصر وكارناك، 
+                استكشف تاريخ مصر الفرعوني العريق والتمتع بتجربة سياحية لا تُنسى. دليلك الشامل يأخذك في جولة 
+                عبر الحضارة المصرية القديمة مع أحدث التقنيات والخدمات السياحية.
+            </p>
+            <a href="#map" class="hero-btn">استكشف الآن</a>
+        </div>
+    </section>
+
+    <!-- قسم المترجم الهيروغليفي -->
+    <section id="translator" class="section translator-section">
+        <h2 class="section-title">المترجم الهيروغليفي</h2>
+        <div class="translator-container">
+            <input type="text" class="translator-input" id="textInput" placeholder="اكتب النص بالعربية أو الإنجليزية هنا...">
+            <div class="translator-buttons">
+                <button class="translator-btn" onclick="translateToHieroglyphic()">ترجمة للهيروغليفية</button>
+                <button class="translator-btn" onclick="clearTranslation()">مسح</button>
+            </div>
+            <div class="translator-result">
+                <h3>النص الهيروغليفي:</h3>
+                <div id="hieroglyphicOutput" class="hieroglyphic-output">
+                    𓀀 𓁀 𓂀 𓃀 𓄀 𓅀 𓆀 𓇀 𓈀 𓉀
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم التاريخ الفرعوني -->
+    <section id="history" class="section history-section">
+        <h2 class="section-title">تاريخ مصر الفرعوني</h2>
+        <div class="history-grid">
+            <!-- نبذة عن التاريخ -->
+            <div class="history-card">
+                <h3>نبذة عن التاريخ الفرعوني</h3>
+                <p>
+                    يعود تاريخ مصر الفرعوني إلى أكثر من 5000 عام، حيث بني إحدى أعظم الحضارات في التاريخ البشري. 
+                    بدأت الحضارة المصرية القديمة على ضفاف نهر النيل، وأسس الفراعنة إمبراطورية عظيمة امتدت 
+                    من البحر المتوسط إلى النوبة في الجنوب. عرف المصريون القدماء الكتابة، والعمارة، والطب، 
+                    والفلك، وتركوا لنا إرثاً عظيماً من الأهرامات والمعابد والمقابر.
+                </p>
+            </div>
+
+            <!-- الأسر الفرعونية -->
+            <div class="history-card">
+                <h3>الأسر الفرعونية</h3>
+                <p>
+                    تاريخ مصر الفرعوني مقسم إلى 31 أسرة حاكمة، امتدت على ثلاثة عصور رئيسية:
+                </p>
+                <ul class="dynasty-list">
+                    <li>الدولة القديمة (2686-2181 ق.م): عصر بناة الأهرامات</li>
+                    <li>الدولة الوسطى (2055-1650 ق.م): عصر الأدب والفنون</li>
+                    <li>الدولة الحديثة (1550-1069 ق.م): عصر الإمبراطورية</li>
+                </ul>
+            </div>
+
+            <!-- الأماكن الأثرية القديمة -->
+            <div class="history-card">
+                <h3>الأماكن الأثرية القديمة</h3>
+                <p>
+                    تزخر مصر بمجموعة فريدة من المواقع الأثرية القديمة التي تعكس عظمة الحضارة المصرية:
+                </p>
+                <ul class="dynasty-list">
+                    <li>أهرامات الجيزة: أحد عجائب الدنيا السبع</li>
+                    <li>وادي الملوك: مقابر ملوك الدولة الحديثة</li>
+                    <li>معبد الكرنك: أكبر دار للعبادة في العالم</li>
+                    <li>أبو سمبل: معبد رمسيس الثاني العظيم</li>
+                </ul>
+            </div>
+
+            <!-- الأماكن الأثرية الحديثة -->
+            <div class="history-card">
+                <h3>الأماكن الأثرية الحديثة</h3>
+                <p>
+                    إلى جانب الآثار القديمة، تحتضن مصر مواقع أثرية من فترات تاريخية مختلفة:
+                </p>
+                <ul class="dynasty-list">
+                    <li>متحف القاهرة: يحتوي على أكبر مجموعة من الآثار الفرعونية</li>
+                    <li>قلعة صلاح الدين: من أبرز المعالم الإسلامية</li>
+                    <li>المتحف المصري الكبير: أحدث متحف في العالم</li>
+                    <li>أحياء القاهرة القديمة: تراث إنساني عالمي</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم الخريطة (الأهم) -->
+    <section id="map" class="section map-section">
+        <h2 class="section-title">الخريطة التفاعلية</h2>
+        <div class="map-container">
+            <div class="map-controls">
+                <button class="map-filter-btn active" data-filter="all">الكل</button>
+                <button class="map-filter-btn" data-filter="tourist">أماكن سياحية</button>
+                <button class="map-filter-btn" data-filter="hotel">فنادق</button>
+                <button class="map-filter-btn" data-filter="restaurant">مطاعم</button>
+                <button class="map-filter-btn" data-filter="museum">متاحف</button>
+                <button class="gps-button" onclick="getUserLocation()">
+                    <span>📍</span>
+                    <span>موقعي الحالي</span>
+                </button>
+            </div>
+            <div id="map"></div>
+            <div class="map-legend">
+                <div class="legend-item">
+                    <div class="legend-marker" style="background: #FFD700;"></div>
+                    <span>أماكن سياحية</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-marker" style="background: #3B82F6;"></div>
+                    <span>فنادق</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-marker" style="background: #EF4444;"></div>
+                    <span>مطاعم</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-marker" style="background: #10B981;"></div>
+                    <span>متاحف</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم الأماكن السياحية -->
+    <section id="places" class="section places-section">
+        <h2 class="section-title">أهم الأماكن السياحية</h2>
+        <div class="places-grid">
+            <!-- الأهرامات -->
+            <div class="place-card">
+                <img src="https://images.unsplash.com/photo-1503177119275-0aa32b3a9368?w=600" alt="أهرامات الجيزة" class="place-image">
+                <div class="place-content">
+                    <h3 class="place-title">أهرامات الجيزة</h3>
+                    <p class="place-description">
+                        أحد عجائب الدنيا السبع القديمة، تتكون من ثلاثة أهرامات ضخمة بنيت كقبور للملوك خوفو وخفرع ومنقرع.
+                    </p>
+                    <div class="place-location">📍 الجيزة، مصر</div>
+                </div>
+            </div>
+
+            <!-- معبد الأقصر -->
+            <div class="place-card">
+                <img src="https://i.pinimg.com/1200x/f4/97/70/f497705c38a738c950d8caf6d08f193a.jpg" alt="معبد الأقصر" class="place-image">
+                <div class="place-content">
+                    <h3 class="place-title">معبد الأقصر</h3>
+                    <p class="place-description">
+                        معبد فرعوني ضخم يقع على الضفة الشرقية لنهر النيل في الأقصر، تم بناؤه تكريماً للآلهة آمون.
+                    </p>
+                    <div class="place-location">📍 الأقصر، مصر</div>
+                </div>
+            </div>
+
+            <!-- وادي الملوك -->
+            <div class="place-card">
+                <img src="https://images.unsplash.com/photo-1570077188670-e3a8d69ac5ff?w=600" alt="وادي الملوك" class="place-image">
+                <div class="place-content">
+                    <h3 class="place-title">وادي الملوك</h3>
+                    <p class="place-description">
+                        مقابر ملوك الدولة الحديثة، يضم أكثر من 60 مقبرة فرعونية، أشهرها مقبرة الملك توت عنخ آمون.
+                    </p>
+                    <div class="place-location">📍 الأقصر، مصر</div>
+                </div>
+            </div>
+
+            <!-- المتحف المصري -->
+            <div class="place-card">
+                <img src="https://i.pinimg.com/1200x/23/b9/27/23b9277dc35b0c72b8ed5bda277c38cf.jpg" alt="المتحف المصري" class="place-image">
+                <div class="place-content">
+                    <h3 class="place-title">المتحف المصري</h3>
+                    <p class="place-description">
+                        يحتوي على أكبر مجموعة من الآثار المصرية القديمة في العالم، يضم أكثر من 120,000 قطعة أثرية.
+                    </p>
+                    <div class="place-location">📍 القاهرة، مصر</div>
+                </div>
+            </div>
+
+            <!-- أبو سمبل -->
+            <div class="place-card">
+                <img src="https://images.unsplash.com/photo-1555400038-63f5ba517a47?w=600" alt="أبو سمبل" class="place-image">
+                <div class="place-content">
+                    <h3 class="place-title">معابد أبو سمبل</h3>
+                    <p class="place-description">
+                        معبدين ضخمين نُحتا في الجبل، اشتهرا بظاهرة تصوير الشمس على وجه رمسيس الثاني مرتين سنوياً.
+                    </p>
+                    <div class="place-location">📍 أسوان، مصر</div>
+                </div>
+            </div>
+
+            <!-- الكرنك -->
+            <div class="place-card">
+                <img src="https://i.pinimg.com/736x/b6/ae/71/b6ae7165780c04022fc02168936e3af4.jpg" alt="معبد الكرنك" class="place-image">
+                <div class="place-content">
+                    <h3 class="place-title">معبد الكرنك</h3>
+                    <p class="place-description">
+                        أكبر دار للعبادة تم بناؤها على وجه الأرض، يتكون من عدة معابد وأعمدة عملاقة وزخارف فنية.
+                    </p>
+                    <div class="place-location">📍 الأقصر، مصر</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- الفوتر -->
+    <footer class="footer">
+        <div class="footer-content">
+            <h3 class="footer-title">مرشد مصر السياحي</h3>
+            <p class="footer-text">
+                دليلك الشامل لاستكشاف عظمة مصر الفرعونية. نأخذك في رحلة عبر الزمن لاكتشاف أسرار 
+                الحضارة المصرية القديمة مع أحدث التقنيات والخدمات السياحية.
+            </p>
+            <div class="footer-decor">
+                𓀀 𓁀 𓂀 𓃀 𓄀 𓅀 𓆀 𓇀 𓈀 𓉀 𓊀 𓋀 𓌀 𓌀 𓍀 𓎀 𓏀
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // ===== المترجم الهيروغليفي =====
+        const hieroglyphicMap = {
+            'a': '𓀀', 'b': '𓁀', 'c': '𓂀', 'd': '𓃀', 'e': '𓄀',
+            'f': '𓅀', 'g': '𓆀', 'h': '𓇀', 'i': '𓈀', 'j': '𓉀',
+            'k': '𓊀', 'l': '𓋀', 'm': '𓌀', 'n': '𓌀', 'o': '𓍀',
+            'p': '𓎀', 'q': '𓏀', 'r': '𓐀', 's': '𓑀', 't': '𓒀',
+            'u': '𓓀', 'v': '𓔀', 'w': '𓕀', 'x': '𓖀', 'y': '𓗀',
+            'z': '𓘀',
+            'أ': '𓀁', 'ا': '𓀁', 'ب': '𓁁', 'ت': '𓂁', 'ث': '𓃁',
+            'ج': '𓅁', 'ح': '𓆁', 'خ': '𓇁', 'د': '𓈁', 'ذ': '𓉁',
+            'ر': '𓊁', 'ز': '𓋁', 'س': '𓌁', 'ش': '𓍁', 'ص': '𓎁',
+            'ض': '𓏁', 'ط': '𓐁', 'ظ': '𓑁', 'ع': '𓒁', 'غ': '𓓁',
+            'ف': '𓔁', 'ق': '𓕁', 'ك': '𓖁', 'ل': '𓗁', 'م': '𓘁',
+            'ن': '𓙀', 'ه': '𓚀', 'و': '𓛀', 'ي': '𓜀', 'ة': '𓝀',
+            ' ': ' ', '.': '𓎯', ',': '𓍹'
+        };
+
+        function translateToHieroglyphic() {
+            const input = document.getElementById('textInput').value.toLowerCase();
+            let output = '';
+            
+            for (let char of input) {
+                if (hieroglyphicMap[char]) {
+                    output += hieroglyphicMap[char] + ' ';
+                } else {
+                    output += char + ' ';
+                }
+            }
+            
+            document.getElementById('hieroglyphicOutput').textContent = output.trim() || '𓀀 𓁀 𓂀 𓃀 𓄀';
+        }
+
+        function clearTranslation() {
+            document.getElementById('textInput').value = '';
+            document.getElementById('hieroglyphicOutput').textContent = '𓀀 𓁀 𓂀 𓃀 𓄀';
+        }
+
+        // ===== الخريطة =====
+        let map;
+        let userMarker = null;
+
+        function initMap() {
+            // إنشاء الخريطة مع مركزية على مصر
+            map = L.map('map').setView([26.8206, 30.8025], 6);
+
+            // إضافة طبقة الخريطة
+            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                attribution: '© OpenStreetMap contributors'
+            }).addTo(map);
+
+            // بيانات الأماكن
+            const places = [
+                // أماكن سياحية
+                { name: 'أهرامات الجيزة', lat: 29.9792, lng: 31.1342, type: 'tourist', description: 'أحد عجائب الدنيا السبع' },
+                { name: 'معبد الأقصر', lat: 25.7188, lng: 32.6394, type: 'tourist', description: 'معبد فرعوني عظيم' },
+                { name: 'وادي الملوك', lat: 25.7401, lng: 32.6014, type: 'tourist', description: 'مقابر الملوك' },
+                { name: 'أبو سمبل', lat: 22.3375, lng: 31.6250, type: 'tourist', description: 'معابد عظيمة في الجنوب' },
+                { name: 'معبد الكرنك', lat: 25.7189, lng: 32.6572, type: 'tourist', description: 'أكبر دار للعبادة' },
+                { name: 'معبد حتشبسوت', lat: 25.7381, lng: 32.6069, type: 'tourist', description: 'معبد الملكة حتشبسوت' },
+                { name: 'دهب', lat: 28.4926, lng: 34.5173, type: 'tourist', description: 'مدينة سياحية على البحر الأحمر' },
+                { name: 'شرم الشيخ', lat: 27.9158, lng: 34.3238, type: 'tourist', description: 'أهم مدينة سياحية' },
+                { name: 'الغردقة', lat: 27.2579, lng: 33.8116, type: 'tourist', description: 'منتجع سياحي عالمي' },
+                { name: 'مرسى علم', lat: 25.0667, lng: 34.8667, type: 'tourist', description: 'مدينة سياحية هادئة' },
+                
+                // فنادق
+                { name: 'فندق ماريوت مينا هاوس', lat: 30.0189, lng: 31.2262, type: 'hotel', description: 'فندق 5 نجوم بجوار الأهرامات' },
+                { name: 'فندق سفير سويسوتيل', lat: 30.0776, lng: 31.3307, type: 'hotel', description: 'فندق فاخر في وسط القاهرة' },
+                { name: 'فندق فيرمونتل نايل سيتي', lat: 30.0626, lng: 31.2359, type: 'hotel', description: 'فندق فاخر على النيل' },
+                { name: 'فندق سوفيتيل فينتشر', lat: 30.0626, lng: 31.2359, type: 'hotel', description: 'فندق من فئة الخمس نجوم' },
+                { name: 'فندق ستاينبرجر نايل بالاس', lat: 25.6877, lng: 32.6346, type: 'hotel', description: 'فندق فاخر في الأقصر' },
+                { name: 'فندق سونستا سانت جورج', lat: 25.6900, lng: 32.6333, type: 'hotel', description: 'فندق 5 نجوم في الأقصر' },
+                { name: 'فندق إيلجندا ليكساندريا', lat: 31.2086, lng: 29.8876, type: 'hotel', description: 'فندق فاخر في الإسكندرية' },
+                { name: 'فندق فور سيزونز الإسكندرية', lat: 31.2456, lng: 29.9718, type: 'hotel', description: 'فندق فاخر بجانب البحر' },
+                
+                // مطاعم
+                { name: 'مطعم أبو طارق', lat: 30.0561, lng: 31.2394, type: 'restaurant', description: 'أشهر مطعم للكشري في مصر' },
+                { name: 'مطعم الفشاوي', lat: 30.0485, lng: 31.2440, type: 'restaurant', description: 'مطعم مشويات شهير' },
+                { name: 'مطعم صبحي كابر', lat: 30.0684, lng: 31.2447, type: 'restaurant', description: 'مطعم شهير في القاهرة' },
+                { name: 'مطعم علاء الدين', lat: 25.7188, lng: 32.6394, type: 'restaurant', description: 'مطعم سياحي في الأقصر' },
+                { name: 'مطعم الملكة حتشبسوت', lat: 27.9158, lng: 34.3238, type: 'restaurant', description: 'مطعم فاخر في شرم الشيخ' },
+                { name: 'مطعم فول وحمصة', lat: 30.0528, lng: 31.2417, type: 'restaurant', description: 'مطعم مصري أصيل' },
+                { name: 'مطعم السلقاوي', lat: 30.0478, lng: 31.2396, type: 'restaurant', description: 'أقدم مطعم للحلويات' },
+                { name: 'مطعم بحري نايل', lat: 30.0589, lng: 31.2438, type: 'restaurant', description: 'مطعم سمك على النيل' },
+                
+                // متاحف
+                { name: 'المتحف المصري بالتحرير', lat: 30.0478, lng: 31.2336, type: 'museum', description: 'أكبر متحف للآثار الفرعونية' },
+                { name: 'المتحف المصري الكبير', lat: 29.9795, lng: 31.1335, type: 'museum', description: 'أحدث متحف في العالم' },
+                { name: 'متحف الفن الإسلامي', lat: 30.0528, lng: 31.2619, type: 'museum', description: 'يضم روائع الفن الإسلامي' },
+                { name: 'متحف القصر', lat: 30.0269, lng: 31.2361, type: 'museum', description: 'متحف في قصر محمد علي' },
+                { name: 'متحف النوبة', lat: 23.9704, lng: 32.8799, type: 'museum', description: 'متحف خاص بثقافة النوبة' },
+                { name: 'متحف مقتنيات القصر', lat: 31.2456, lng: 29.9718, type: 'museum', description: 'متحف في قصر المنتزه' },
+                { name: 'متحف الأقصر', lat: 25.6998, lng: 32.6392, type: 'museum', description: 'متحف يضم آثار الأقصر' },
+                { name: 'متحف جسر السياحي', lat: 30.0467, lng: 31.2361, type: 'museum', description: 'متحف صغير وسط القاهرة' }
+            ];
+
+            // ألوان العلامات حسب النوع
+            const colors = {
+                tourist: '#FFD700',
+                hotel: '#3B82F6',
+                restaurant: '#EF4444',
+                museum: '#10B981'
+            };
+
+            // إنشاء أيقونات مخصصة
+            function createIcon(color) {
+                return L.divIcon({
+                    className: 'custom-marker',
+                    html: `<div style="
+                        background-color: ${color};
+                        width: 30px;
+                        height: 30px;
+                        border-radius: 50% 50% 50% 0;
+                        transform: rotate(-45deg);
+                        border: 3px solid white;
+                        box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+                    "></div>`,
+                    iconSize: [30, 30],
+                    iconAnchor: [15, 30],
+                    popupAnchor: [0, -30]
+                });
+            }
+
+            // إضافة العلامات إلى الخريطة
+            const markers = [];
+
+            places.forEach(place => {
+                const marker = L.marker([place.lat, place.lng], {
+                    icon: createIcon(colors[place.type]),
+                    type: place.type
+                }).addTo(map);
+
+                marker.bindPopup(`
+                    <div style="text-align: right; font-family: 'Cairo', sans-serif; min-width: 200px;">
+                        <h3 style="color: #1E3A8A; margin-bottom: 0.5rem; font-size: 1.1rem;">${place.name}</h3>
+                        <p style="color: #666; margin-bottom: 0.5rem; font-size: 0.9rem;">${place.description}</p>
+                        <div style="margin-top: 0.5rem; font-size: 0.8rem; color: #D4AF37;">
+                            <strong>الإحداثيات:</strong><br>
+                            خط العرض: ${place.lat}<br>
+                            خط الطول: ${place.lng}
+                        </div>
+                    </div>
+                `);
+
+                markers.push(marker);
+            });
+
+            // فلترة العلامات
+            document.querySelectorAll('.map-filter-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    // تحديث الأزرار النشطة
+                    document.querySelectorAll('.map-filter-btn').forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+
+                    const filter = this.getAttribute('data-filter');
+
+                    markers.forEach(marker => {
+                        if (filter === 'all' || marker.options.type === filter) {
+                            marker.addTo(map);
+                        } else {
+                            map.removeLayer(marker);
+                        }
+                    });
+                });
+            });
+        }
+
+        // الحصول على موقع المستخدم
+        function getUserLocation() {
+            if (navigator.geolocation) {
+                navigator.geolocation.getCurrentPosition(
+                    function(position) {
+                        const lat = position.coords.latitude;
+                        const lng = position.coords.longitude;
+
+                        // إنشاء علامة للموقع الحالي
+                        if (userMarker) {
+                            map.removeLayer(userMarker);
+                        }
+
+                        const userIcon = L.divIcon({
+                            className: 'user-marker',
+                            html: `<div style="
+                                background-color: #059669;
+                                width: 35px;
+                                height: 35px;
+                                border-radius: 50%;
+                                border: 4px solid white;
+                                box-shadow: 0 0 20px rgba(5, 150, 105, 0.8);
+                                animation: pulse 2s infinite;
+                            "></div>`,
+                            iconSize: [35, 35],
+                            iconAnchor: [17, 17],
+                            popupAnchor: [0, -20]
+                        });
+
+                        userMarker = L.marker([lat, lng], { icon: userIcon }).addTo(map);
+                        userMarker.bindPopup(`
+                            <div style="text-align: right; font-family: 'Cairo', sans-serif;">
+                                <h3 style="color: #059669; margin-bottom: 0.5rem;">موقعك الحالي</h3>
+                                <p style="color: #666; font-size: 0.9rem;">
+                                    خط العرض: ${lat.toFixed(6)}<br>
+                                    خط الطول: ${lng.toFixed(6)}
+                                </p>
+                            </div>
+                        `).openPopup();
+
+                        // تحريك الخريطة إلى موقع المستخدم
+                        map.setView([lat, lng], 13);
+                    },
+                    function(error) {
+                        alert('عذراً، لم نتمكن من الحصول على موقعك الحالي. يرجى التأكد من تفعيل خدمة الموقع في متصفحك.');
+                    }
+                );
+            } else {
+                alert('متصفحك لا يدعم خدمة الموقع الجغرافي.');
+            }
+        }
+
+        // تهيئة الخريطة عند تحميل الصفحة
+        document.addEventListener('DOMContentLoaded', function() {
+            initMap();
+        });
+
+        // تنقل سلس
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // إضافة حركة للخريطة عند التمرير إليها
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    map.invalidateSize();
+                }
+            });
+        });
+
+        observer.observe(document.getElementById('map'));
+    </script>
+
+    <style>
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+            50% {
+                transform: scale(1.1);
+                opacity: 0.8;
+            }
+        }
+
+        .custom-marker {
+            cursor: pointer;
+        }
+
+        .user-marker {
+            cursor: pointer;
+        }
+
+        .leaflet-popup-content-wrapper {
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+        }
+
+        .leaflet-popup-content {
+            margin: 10px;
+        }
+    </style>
+</body>
+</html>

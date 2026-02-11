@@ -1,0 +1,755 @@
+/* ===== استيراد الخطوط العربية ===== */
+@import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@300;400;600;700;900&family=Reem+Kufi:wght@400;500;600;700&display=swap');
+
+/* ===== المتغيرات الرئيسية - الألوان الفرعونية ===== */
+:root {
+    --gold-primary: #D4AF37;
+    --gold-light: #F4E4BC;
+    --gold-dark: #B8860B;
+    --royal-blue: #1E3A8A;
+    --nile-blue: #3B82F6;
+    --sand-beige: #F5E6D3;
+    --terracotta: #C75B39;
+    --papyrus: #E8DCC4;
+    --black-ebony: #1A1A1A;
+    --white-pearl: #FFFAF0;
+    --lapis-lazuli: #26619C;
+    --emerald: #047857;
+}
+
+/* ===== تنسيقات أساسية ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Cairo', 'Amiri', serif;
+    direction: rtl;
+    text-align: right;
+    background: linear-gradient(135deg, var(--sand-beige) 0%, var(--papyrus) 100%);
+    color: var(--black-ebony);
+    line-height: 1.8;
+    overflow-x: hidden;
+}
+
+/* ===== زخرفة فرعونية في الخلفية ===== */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 5 L35 15 L30 10 L25 15 Z' fill='%23D4AF37' fill-opacity='0.1'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: -1;
+}
+
+/* ===== شريط التنقل ===== */
+.navbar {
+    background: linear-gradient(180deg, rgba(26,26,26,0.98) 0%, rgba(30,58,138,0.95) 100%);
+    padding: 1rem 2rem;
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+    border-bottom: 3px solid var(--gold-primary);
+    backdrop-filter: blur(10px);
+}
+
+.navbar-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.logo-text {
+    font-family: 'Reem Kufi', sans-serif;
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--gold-primary);
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+}
+
+.logo-icon {
+    font-size: 2.5rem;
+}
+
+.nav-links {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    list-style: none;
+}
+
+.nav-links li a {
+    color: var(--white-pearl);
+    text-decoration: none;
+    padding: 0.7rem 1.2rem;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+    font-weight: 600;
+    font-size: 1rem;
+    position: relative;
+    overflow: hidden;
+}
+
+.nav-links li a::before {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 0;
+    height: 3px;
+    background: var(--gold-primary);
+    transition: width 0.3s ease;
+}
+
+.nav-links li a:hover::before {
+    width: 100%;
+}
+
+.nav-links li a:hover {
+    color: var(--gold-primary);
+    background: rgba(212, 175, 55, 0.1);
+    transform: translateY(-2px);
+}
+
+/* ===== القسم الرئيسي مع الفيديو ===== */
+.hero-section {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    margin-top: 80px;
+    overflow: hidden;
+}
+
+.video-background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -2;
+}
+
+.hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, rgba(0,0,0,0.7) 0%, rgba(30,58,138,0.5) 50%, rgba(212,175,55,0.3) 100%);
+    z-index: -1;
+}
+
+.hero-content {
+    text-align: center;
+    color: var(--white-pearl);
+    padding: 2rem;
+    max-width: 900px;
+    z-index: 1;
+}
+
+.hero-title {
+    font-family: 'Reem Kufi', sans-serif;
+    font-size: 3.5rem;
+    font-weight: 900;
+    margin-bottom: 1.5rem;
+    color: var(--gold-primary);
+    text-shadow: 3px 3px 6px rgba(0,0,0,0.8), 0 0 30px rgba(212,175,55,0.5);
+    animation: fadeInUp 1s ease-out;
+}
+
+.hero-subtitle {
+    font-size: 1.8rem;
+    margin-bottom: 2rem;
+    font-weight: 300;
+    animation: fadeInUp 1.2s ease-out;
+}
+
+.hero-description {
+    font-size: 1.3rem;
+    margin-bottom: 2.5rem;
+    line-height: 1.9;
+    animation: fadeInUp 1.4s ease-out;
+}
+
+.hero-btn {
+    display: inline-block;
+    padding: 1.2rem 3rem;
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--black-ebony);
+    background: linear-gradient(135deg, var(--gold-primary) 0%, var(--gold-dark) 100%);
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    text-decoration: none;
+    box-shadow: 0 8px 25px rgba(212,175,55,0.4);
+    transition: all 0.4s ease;
+    position: relative;
+    overflow: hidden;
+    animation: fadeInUp 1.6s ease-out;
+}
+
+.hero-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+    transition: left 0.5s ease;
+}
+
+.hero-btn:hover::before {
+    left: 100%;
+}
+
+.hero-btn:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 35px rgba(212,175,55,0.6);
+}
+
+/* ===== الأقسام العامة ===== */
+.section {
+    padding: 6rem 2rem;
+    position: relative;
+}
+
+.section-title {
+    font-family: 'Reem Kufi', sans-serif;
+    font-size: 2.8rem;
+    color: var(--royal-blue);
+    text-align: center;
+    margin-bottom: 3rem;
+    position: relative;
+    padding-bottom: 1.5rem;
+}
+
+.section-title::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 150px;
+    height: 4px;
+    background: linear-gradient(90deg, transparent, var(--gold-primary), transparent);
+}
+
+.section-alt {
+    background: linear-gradient(135deg, rgba(30,58,138,0.05) 0%, rgba(212,175,55,0.05) 100%);
+}
+
+/* ===== قسم المترجم الهيروغليفي ===== */
+.translator-section {
+    background: linear-gradient(135deg, var(--sand-beige) 0%, var(--papyrus) 100%);
+    position: relative;
+}
+
+.translator-section::before {
+    content: '𓀀 𓁀 𓂀 𓃀 𓄀';
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    font-size: 2rem;
+    color: var(--gold-primary);
+    opacity: 0.3;
+}
+
+.translator-container {
+    max-width: 1000px;
+    margin: 0 auto;
+    background: var(--white-pearl);
+    border-radius: 20px;
+    padding: 3rem;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+    border: 3px solid var(--gold-primary);
+}
+
+.translator-input {
+    width: 100%;
+    padding: 1.5rem;
+    font-size: 1.2rem;
+    border: 2px solid var(--gold-light);
+    border-radius: 12px;
+    margin-bottom: 1.5rem;
+    font-family: 'Cairo', sans-serif;
+    transition: all 0.3s ease;
+    background: var(--white-pearl);
+}
+
+.translator-input:focus {
+    outline: none;
+    border-color: var(--gold-primary);
+    box-shadow: 0 0 20px rgba(212,175,55,0.2);
+}
+
+.translator-buttons {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 2rem;
+    flex-wrap: wrap;
+}
+
+.translator-btn {
+    flex: 1;
+    min-width: 200px;
+    padding: 1rem 2rem;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--white-pearl);
+    background: linear-gradient(135deg, var(--royal-blue) 0%, var(--lapis-lazuli) 100%);
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-family: 'Cairo', sans-serif;
+}
+
+.translator-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(30,58,138,0.4);
+}
+
+.translator-result {
+    background: linear-gradient(135deg, rgba(212,175,55,0.1) 0%, rgba(30,58,138,0.1) 100%);
+    padding: 2rem;
+    border-radius: 12px;
+    border: 2px solid var(--gold-light);
+    min-height: 150px;
+}
+
+.translator-result h3 {
+    color: var(--royal-blue);
+    margin-bottom: 1rem;
+    font-family: 'Reem Kufi', sans-serif;
+}
+
+.hieroglyphic-output {
+    font-size: 3rem;
+    line-height: 2;
+    color: var(--gold-dark);
+    text-align: center;
+    letter-spacing: 0.5rem;
+    font-weight: bold;
+}
+
+/* ===== قسم التاريخ ===== */
+.history-section {
+    background: linear-gradient(180deg, var(--white-pearl) 0%, var(--sand-beige) 100%);
+}
+
+.history-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 2rem;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.history-card {
+    background: var(--white-pearl);
+    border-radius: 15px;
+    padding: 2.5rem;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    border: 2px solid var(--gold-light);
+    transition: all 0.4s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.history-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 5px;
+    background: linear-gradient(90deg, var(--gold-primary), var(--royal-blue), var(--gold-primary));
+}
+
+.history-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+}
+
+.history-card h3 {
+    font-family: 'Reem Kufi', sans-serif;
+    font-size: 1.8rem;
+    color: var(--royal-blue);
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.history-card h3::before {
+    content: '𓂋';
+    font-size: 2rem;
+    color: var(--gold-primary);
+}
+
+.history-card p {
+    color: var(--black-ebony);
+    line-height: 2;
+    font-size: 1.1rem;
+}
+
+.dynasty-list {
+    list-style: none;
+    margin-top: 1.5rem;
+}
+
+.dynasty-list li {
+    padding: 0.8rem 1rem;
+    background: linear-gradient(135deg, rgba(212,175,55,0.1) 0%, rgba(30,58,138,0.1) 100%);
+    margin-bottom: 0.8rem;
+    border-radius: 8px;
+    border-right: 4px solid var(--gold-primary);
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.dynasty-list li:hover {
+    background: linear-gradient(135deg, rgba(212,175,55,0.2) 0%, rgba(30,58,138,0.2) 100%);
+    transform: translateX(-10px);
+}
+
+/* ===== قسم الخريطة (الأهم) ===== */
+.map-section {
+    background: linear-gradient(135deg, var(--black-ebony) 0%, var(--royal-blue) 100%);
+    padding: 6rem 2rem;
+    position: relative;
+}
+
+.map-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: repeating-linear-gradient(
+        45deg,
+        transparent,
+        transparent 35px,
+        rgba(212,175,55,0.03) 35px,
+        rgba(212,175,55,0.03) 70px
+    );
+}
+
+.map-section .section-title {
+    color: var(--gold-primary);
+}
+
+.map-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+}
+
+.map-controls {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 2rem;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.map-filter-btn {
+    padding: 0.8rem 1.5rem;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--white-pearl);
+    background: rgba(212,175,55,0.2);
+    border: 2px solid var(--gold-primary);
+    border-radius: 25px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-family: 'Cairo', sans-serif;
+}
+
+.map-filter-btn:hover, .map-filter-btn.active {
+    background: var(--gold-primary);
+    color: var(--black-ebony);
+    transform: scale(1.05);
+}
+
+.gps-button {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.8rem 1.5rem;
+    background: linear-gradient(135deg, var(--emerald) 0%, #059669 100%);
+    color: var(--white-pearl);
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    font-weight: 700;
+    transition: all 0.3s ease;
+    font-family: 'Cairo', sans-serif;
+}
+
+.gps-button:hover {
+    transform: scale(1.05);
+    box-shadow: 0 5px 20px rgba(4,120,87,0.5);
+}
+
+#map {
+    width: 100%;
+    height: 600px;
+    border-radius: 20px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+    border: 4px solid var(--gold-primary);
+    overflow: hidden;
+}
+
+.map-legend {
+    display: flex;
+    gap: 2rem;
+    justify-content: center;
+    margin-top: 2rem;
+    flex-wrap: wrap;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--white-pearl);
+    font-weight: 600;
+}
+
+.legend-marker {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    border: 3px solid var(--white-pearl);
+}
+
+/* ===== قسم الأماكن السياحية ===== */
+.places-section {
+    background: linear-gradient(180deg, var(--sand-beige) 0%, var(--white-pearl) 100%);
+}
+
+.places-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.place-card {
+    background: var(--white-pearl);
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    transition: all 0.4s ease;
+    border: 2px solid var(--gold-light);
+}
+
+.place-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+}
+
+.place-image {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-bottom: 3px solid var(--gold-primary);
+}
+
+.place-content {
+    padding: 1.5rem;
+}
+
+.place-title {
+    font-family: 'Reem Kufi', sans-serif;
+    font-size: 1.5rem;
+    color: var(--royal-blue);
+    margin-bottom: 0.8rem;
+}
+
+.place-description {
+    color: var(--black-ebony);
+    line-height: 1.8;
+    margin-bottom: 1rem;
+}
+
+.place-location {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--terracotta);
+    font-weight: 600;
+}
+
+/* ===== الفوتر ===== */
+.footer {
+    background: linear-gradient(180deg, var(--black-ebony) 0%, rgba(30,58,138,0.9) 100%);
+    color: var(--white-pearl);
+    padding: 3rem 2rem;
+    border-top: 4px solid var(--gold-primary);
+}
+
+.footer-content {
+    max-width: 1400px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.footer-title {
+    font-family: 'Reem Kufi', sans-serif;
+    font-size: 2rem;
+    color: var(--gold-primary);
+    margin-bottom: 1rem;
+}
+
+.footer-text {
+    font-size: 1.1rem;
+    margin-bottom: 1.5rem;
+    opacity: 0.9;
+}
+
+.footer-decor {
+    font-size: 2rem;
+    color: var(--gold-primary);
+    margin-top: 1rem;
+}
+
+/* ===== Animations ===== */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ===== التجاوب ===== */
+@media (max-width: 768px) {
+    .navbar {
+        padding: 1rem;
+    }
+    
+    .logo-text {
+        font-size: 1.3rem;
+    }
+    
+    .nav-links {
+        flex-direction: column;
+        width: 100%;
+        display: none;
+    }
+    
+    .nav-links.active {
+        display: flex;
+    }
+    
+    .hero-title {
+        font-size: 2rem;
+    }
+    
+    .hero-subtitle {
+        font-size: 1.3rem;
+    }
+    
+    .hero-description {
+        font-size: 1.1rem;
+    }
+    
+    .section-title {
+        font-size: 2rem;
+    }
+    
+    .translator-container {
+        padding: 1.5rem;
+    }
+    
+    #map {
+        height: 400px;
+    }
+    
+    .history-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .places-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero-title {
+        font-size: 1.5rem;
+    }
+    
+    .hero-subtitle {
+        font-size: 1.1rem;
+    }
+    
+    .hero-description {
+        font-size: 1rem;
+    }
+    
+    .hero-btn {
+        padding: 1rem 2rem;
+        font-size: 1.1rem;
+    }
+    
+    .map-controls {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .map-filter-btn, .gps-button {
+        width: 100%;
+    }
+}
+
+/* ===== Scrollbar ===== */
+::-webkit-scrollbar {
+    width: 12px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--sand-beige);
+}
+
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, var(--gold-primary) 0%, var(--gold-dark) 100%);
+    border-radius: 6px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, var(--gold-dark) 0%, #966F33 100%);
+}
